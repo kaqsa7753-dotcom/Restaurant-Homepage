@@ -1,6 +1,28 @@
-# Restaurant Homepage - Day 1 Assignment
+# Restaurant Homepage - Day 2 Assignment
 
-Semantic HTML tags (such as `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>`) clearly describe the purpose and structure of each part of a webpage.
-They improve accessibility by helping screen readers and assistive technologies navigate the content accurately.
-Semantic markup also helps search engines better understand the page hierarchy for improved SEO.
-Additionally, it makes the code cleaner, easier to read, and simpler for developers to maintain.
+## Design System
+
+### Colours
+The palette is intentionally limited to three colours defined as CSS variables in `:root`:
+- **Primary (`#172B4D`, Deep Navy):** Used for the header, hero background, footer, and primary body text to convey a refined, trustworthy dining brand.
+- **Accent (`#E58A3A`, Warm Orange):** Used for the primary call-to-action button, hover states, and keyboard focus outlines to draw attention to interactive elements.
+- **Neutral (`#F7F5F0`, Off-White):** Used for the page background and light text on dark surfaces, providing comfortable contrast without harsh pure white.
+
+### Typography
+- **Font Family:** A single clean system font stack (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`) for fast loading and native legibility.
+- **Type Scale:** Clear hierarchy from the responsive hero heading (`clamp(2.25rem, 4vw, 3.25rem)`) down to section headings (`1.75rem`), item headings (`1.25rem`), and body/navigation text (`1rem`).
+
+### Spacing System
+Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` control section padding, navigation gaps, and vertical rhythm between headings, paragraphs, and buttons.
+
+## Layout Architecture (Day 3: Flexbox & CSS Grid)
+- **CSS Grid (`.menu-grid`)**: Used for the Menu Highlights section to create a balanced 3-column desktop layout (`grid-template-columns: repeat(3, 1fr)`) with consistent spacing.
+- **Flexbox (`header` & `nav ul`)**: Used in the header to position the restaurant wordmark on the left and navigation links on the right with even spacing.
+- **Flexbox (`.menu-card`)**: Used inside each menu card (`flex-direction: column` with `flex: 1` on `.menu-desc`) so the price always stays aligned at the bottom regardless of description length, without fixed heights or hacky margins.
+
+## Semantic HTML Choices
+- `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
+- `<main>`: Wraps the core page content so screen readers can jump directly past the header.
+- `<section>`: Separates distinct thematic areas (Hero, About Us, Menu Highlights, Opening Hours).
+- `<article>`: Represents each standalone menu highlight item with its own heading and description.
+- `<footer>`: Contains the restaurant name, contact details, and copyright notice.

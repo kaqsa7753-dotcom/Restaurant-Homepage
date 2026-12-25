@@ -1,1 +1,386 @@
+/* ==========================================================================
+   Day 2: Editorial Design System — Colours, Typography & Spacing
+   ========================================================================== */
 
+:root {
+    /* Core Palette (Deep Navy, Warm Orange, Off-White + tonal/opacity variants) */
+    --color-primary: #172B4D;
+    --color-primary-soft: rgba(23, 43, 77, 0.08);
+    --color-accent: #E58A3A;
+    --color-accent-glow: rgba(229, 138, 58, 0.16);
+    --color-accent-border: rgba(229, 138, 58, 0.35);
+    --color-neutral: #F7F5F0;
+    --color-neutral-muted: rgba(247, 245, 240, 0.82);
+    --color-neutral-subtle: rgba(247, 245, 240, 0.14);
+
+    /* Typography (Single System Font Stack) */
+    --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --fs-hero: clamp(2.5rem, 5vw, 4.25rem);
+    --fs-h2: clamp(1.65rem, 2.5vw, 2.125rem);
+    --fs-h3: 1.25rem;
+    --fs-nav: 0.9375rem;
+    --fs-body: 1.0625rem;
+    --lh-hero: 1.08;
+    --lh-heading: 1.2;
+    --lh-body: 1.65;
+
+    /* Spacing Scale */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2.5rem;
+    --space-xl: 4.5rem;
+    --space-2xl: 6.5rem;
+
+    /* Layout & Elevation */
+    --container-max: 1140px;
+    --radius-sm: 4px;
+    --radius-pill: 999px;
+    --shadow-cta: 0 10px 24px rgba(229, 138, 58, 0.28);
+    --shadow-cta-hover: 0 14px 30px rgba(229, 138, 58, 0.38);
+    --transition-base: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Reset & Defaults */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-base);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-primary);
+    background-color: var(--color-neutral);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible Focus States */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+header {
+    background-color: var(--color-primary);
+    color: var(--color-neutral);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-accent-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+header h1 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+header h1::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+}
+
+nav a {
+    position: relative;
+    color: var(--color-neutral-muted);
+    text-decoration: none;
+    font-size: var(--fs-nav);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    padding: var(--space-xs) 0;
+    transition: color var(--transition-base);
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-base);
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--color-neutral);
+}
+
+nav a:hover::after,
+nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Standout Header CTA on final nav item */
+nav li:last-child a {
+    color: var(--color-primary);
+    background-color: var(--color-accent);
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius-pill);
+    font-weight: 700;
+    transition: background-color var(--transition-base), transform var(--transition-base);
+}
+
+nav li:last-child a::after {
+    display: none;
+}
+
+nav li:last-child a:hover,
+nav li:last-child a:focus-visible {
+    background-color: var(--color-neutral);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Hero Section (Editorial & Layered CSS Visual Treatment)
+   ========================================================================== */
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#hero {
+    position: relative;
+    overflow: hidden;
+    max-width: none;
+    background-color: var(--color-primary);
+    background-image:
+        radial-gradient(circle at 82% 22%, var(--color-accent-glow) 0%, transparent 48%),
+        radial-gradient(circle at 15% 85%, var(--color-neutral-subtle) 0%, transparent 45%);
+    color: var(--color-neutral);
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+}
+
+/* Subtle architectural framing lines */
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: var(--space-md);
+    border: 1px solid var(--color-neutral-subtle);
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+}
+
+#hero::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 2px;
+    background-color: var(--color-accent);
+    margin: var(--space-lg) auto 0;
+    opacity: 0.85;
+}
+
+#hero h2 {
+    position: relative;
+    font-size: var(--fs-hero);
+    font-weight: 700;
+    line-height: var(--lh-hero);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    max-width: 16ch;
+    margin: 0 auto var(--space-md);
+    animation: heroFadeUp 0.6s ease-out both;
+}
+
+#hero p {
+    position: relative;
+    font-size: 1.15rem;
+    line-height: var(--lh-body);
+    color: var(--color-neutral-muted);
+    max-width: 54ch;
+    margin: 0 auto var(--space-lg);
+    animation: heroFadeUp 0.6s ease-out 0.1s both;
+}
+
+#hero button {
+    position: relative;
+    font-family: var(--font-base);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    background-color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    padding: 0.95rem 2.25rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-cta);
+    transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base), box-shadow var(--transition-base);
+    animation: heroFadeUp 0.6s ease-out 0.2s both;
+}
+
+#hero button:hover {
+    background-color: var(--color-neutral);
+    border-color: var(--color-neutral);
+    color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-cta-hover);
+}
+
+#hero button:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Base Section & Footer Rhythm (Preserved, No Day 3 Cards)
+   ========================================================================== */
+
+section {
+    padding: var(--space-xl) var(--space-lg);
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+section h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-heading);
+    margin-bottom: var(--space-sm);
+}
+
+section h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-heading);
+    margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================================
+   Menu Highlights (CSS Grid + Flexbox Cards)
+   ========================================================================== */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-md);
+    border: 1px solid var(--color-primary-soft);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-neutral);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px var(--color-primary-soft);
+}
+
+.menu-desc {
+    flex: 1;
+    margin-bottom: var(--space-md);
+}
+
+.menu-price {
+    font-weight: 700;
+    color: var(--color-primary);
+    padding-top: var(--space-xs);
+    border-top: 1px solid var(--color-primary-soft);
+}
+
+footer {
+    background-color: var(--color-primary);
+    color: var(--color-neutral-muted);
+    text-align: center;
+    padding: var(--space-lg);
+    margin-top: var(--space-xl);
+    border-top: 1px solid var(--color-accent-border);
+}
+
+footer p + p {
+    margin-top: var(--space-xs);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: var(--space-md);
+        gap: var(--space-sm);
+    }
+
+    nav ul {
+        gap: var(--space-sm) var(--space-md);
+    }
+
+    #hero {
+        padding: var(--space-xl) var(--space-md);
+        text-align: left;
+    }
+
+    #hero::before {
+        inset: var(--space-xs);
+    }
+
+    #hero::after {
+        margin-left: 0;
+    }
+
+    #hero h2,
+    #hero p {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    section {
+        padding: var(--space-lg) var(--space-md);
+    }
+}
