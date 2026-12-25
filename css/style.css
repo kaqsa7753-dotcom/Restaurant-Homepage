@@ -346,7 +346,7 @@ footer p + p {
 }
 
 /* ==========================================================================
-   Responsive Adjustments
+   Responsive Adjustments (Tablet <= 768px, Mobile <= 480px)
    ========================================================================== */
 
 @media (max-width: 768px) {
@@ -382,5 +382,64 @@ footer p + p {
 
     section {
         padding: var(--space-lg) var(--space-md);
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: var(--space-sm);
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-xs);
+    }
+
+    nav a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: var(--space-xs) 0;
+    }
+
+    nav li:last-child a {
+        justify-content: center;
+        min-height: 44px;
+    }
+
+    #hero {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    #hero h2 {
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
+        max-width: 100%;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    #hero button {
+        min-height: 44px;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    section {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
     }
 }

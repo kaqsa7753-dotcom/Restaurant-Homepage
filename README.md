@@ -20,6 +20,13 @@ Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` contro
 - **Flexbox (`header` & `nav ul`)**: Used in the header to position the restaurant wordmark on the left and navigation links on the right with even spacing.
 - **Flexbox (`.menu-card`)**: Used inside each menu card (`flex-direction: column` with `flex: 1` on `.menu-desc`) so the price always stays aligned at the bottom regardless of description length, without fixed heights or hacky margins.
 
+## Responsive Design (Day 4)
+- **Breakpoints**:
+  - **Desktop (`> 768px`)**: 3-column menu grid, horizontal header with wordmark on the left and navigation links on the right.
+  - **Tablet (`<= 768px`)**: 2-column menu grid, stacked header with wrapped navigation links, and adjusted section padding.
+  - **Mobile (`<= 480px`)**: 1-column menu grid, full-width vertically stacked navigation links with `44px` minimum tap targets, scaled hero typography, and a `44px+` minimum height CTA button.
+- **Testing Widths**: Designed and checked for `1440px` (desktop), `768px` (tablet), `480px` (mobile), and `360px` (small mobile) with zero horizontal overflow.
+
 ## Semantic HTML Choices
 - `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
 - `<main>`: Wraps the core page content so screen readers can jump directly past the header.
