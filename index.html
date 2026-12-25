@@ -38,33 +38,39 @@
         <!-- 3. Menu Highlights Section -->
         <section id="menu">
             <h2>Menu Highlights</h2>
+            <div class="menu-filters" role="group" aria-label="Menu Categories">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="starters">Starters</button>
+                <button type="button" class="filter-btn" data-filter="mains">Mains</button>
+                <button type="button" class="filter-btn" data-filter="desserts">Desserts</button>
+            </div>
             <div class="menu-grid">
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Wood-Fired Herb Chicken</h3>
                     <p class="menu-desc">Tender free-range chicken marinated in lemon, garlic, and rosemary, roasted over an open flame and served with warm flatbread.</p>
                     <p class="menu-price">PKR 2,450</p>
                 </article>
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Saffron Seafood Paella</h3>
                     <p class="menu-desc">Slow-simmered arborio rice infused with Spanish saffron, topped with fresh prawns, mussels, and sweet bell peppers.</p>
                     <p class="menu-price">PKR 3,200</p>
                 </article>
-                <article class="menu-card">
+                <article class="menu-card" data-category="starters">
                     <h3>Roasted Eggplant &amp; Tahini Bowl</h3>
                     <p class="menu-desc">Charred eggplant drizzled with creamy sesame tahini, pomegranate seeds, and toasted pine nuts.</p>
                     <p class="menu-price">PKR 1,650</p>
                 </article>
-                <article class="menu-card">
+                <article class="menu-card" data-category="mains">
                     <h3>Grilled Lamb Kofta Skewers</h3>
                     <p class="menu-desc">Spiced minced lamb skewers grilled over charcoal, paired with minted yogurt dip and pickled red onions.</p>
                     <p class="menu-price">PKR 2,750</p>
                 </article>
-                <article class="menu-card">
+                <article class="menu-card" data-category="starters">
                     <h3>Mediterranean Mezze Platter</h3>
                     <p class="menu-desc">Classic hummus, smoky baba ganoush, marinated olives, and warm pita bread.</p>
                     <p class="menu-price">PKR 1,850</p>
                 </article>
-                <article class="menu-card">
+                <article class="menu-card" data-category="desserts">
                     <h3>Pistachio Baklava</h3>
                     <p class="menu-desc">Crisp layers of phyllo pastry filled with roasted pistachios and finished with orange-blossom honey.</p>
                     <p class="menu-price">PKR 950</p>
@@ -111,5 +117,6 @@
         <p class="footer-copy">&copy; 2026 Saffron &amp; Olive. All rights reserved.</p>
     </footer>
 
+    <script src="js/main.js" defer></script>
 </body>
 </html>

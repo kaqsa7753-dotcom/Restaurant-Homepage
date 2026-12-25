@@ -293,8 +293,44 @@ section h3 {
 }
 
 /* ==========================================================================
-   Menu Highlights (CSS Grid + Flexbox Cards)
+   Menu Highlights (CSS Grid + Flexbox Cards + Filter Buttons)
    ========================================================================== */
+
+.menu-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-md) 0;
+}
+
+.filter-btn {
+    font-family: var(--font-base);
+    font-size: var(--fs-nav);
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-neutral);
+    border: 2px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1.25rem;
+    min-height: 44px;
+    cursor: pointer;
+    transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.filter-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.filter-btn.active {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.menu-card.is-hidden {
+    display: none;
+}
 
 .menu-grid {
     display: grid;

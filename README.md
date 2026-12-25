@@ -27,6 +27,10 @@ Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` contro
   - **Mobile (`<= 480px`)**: 1-column menu grid, full-width vertically stacked navigation links with `44px` minimum tap targets, scaled hero typography, and a `44px+` minimum height CTA button.
 - **Testing Widths**: Designed and checked for `1440px` (desktop), `768px` (tablet), `480px` (mobile), and `360px` (small mobile) with zero horizontal overflow.
 
+## Interactive Menu Filter (Day 6)
+- **Category Buttons**: `All`, `Starters`, `Mains`, and `Desserts` buttons above the menu grid.
+- **JavaScript (`js/main.js`)**: Linked with `defer` in `index.html`; uses `addEventListener` and `data-category` / `data-filter` attributes to filter cards instantly without page reloads and highlight the active button.
+
 ## Semantic HTML Choices
 - `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
 - `<main>`: Wraps the core page content so screen readers can jump directly past the header.
