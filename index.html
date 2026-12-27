@@ -87,6 +87,54 @@
                 <li>Sunday: 12:00 PM – 9:00 PM</li>
             </ul>
         </section>
+
+        <!-- 5. Book a Table Section -->
+        <section id="booking">
+            <h2>Book a Table</h2>
+            <p>Reserve your table at Saffron &amp; Olive. Fill in your details below.</p>
+
+            <form id="booking-form" class="booking-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="guest-name">Full Name</label>
+                        <input type="text" id="guest-name" name="guestName" required aria-describedby="guest-name-error">
+                        <span class="field-error" id="guest-name-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-phone">Phone Number</label>
+                        <input type="tel" id="guest-phone" name="guestPhone" required placeholder="+92 300 1234567" aria-describedby="guest-phone-error">
+                        <span class="field-error" id="guest-phone-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="booking-date">Booking Date</label>
+                        <input type="date" id="booking-date" name="bookingDate" required aria-describedby="booking-date-error">
+                        <span class="field-error" id="booking-date-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="guest-count">Number of Guests</label>
+                        <input type="number" id="guest-count" name="guestCount" min="1" max="12" required aria-describedby="guest-count-error">
+                        <span class="field-error" id="guest-count-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group form-group--full">
+                        <label for="special-note">Special Note (Optional)</label>
+                        <textarea id="special-note" name="specialNote" rows="3" placeholder="Allergies, seating preference, or occasion..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Confirm Reservation</button>
+            </form>
+
+            <div id="booking-success" class="booking-success is-hidden" role="status" aria-live="polite">
+                <h3>Reservation Request Received</h3>
+                <p id="booking-summary"></p>
+                <p class="booking-demo-note">Note: This is a front-end demo; no data was sent to a server.</p>
+                <button type="button" id="new-booking-btn" class="btn-secondary">Make Another Booking</button>
+            </div>
+        </section>
     </main>
 
     <!-- 5. Footer -->

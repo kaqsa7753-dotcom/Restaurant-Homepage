@@ -31,6 +31,10 @@ Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` contro
 - **Category Buttons**: `All`, `Starters`, `Mains`, and `Desserts` buttons above the menu grid.
 - **JavaScript (`js/main.js`)**: Linked with `defer` in `index.html`; uses `addEventListener` and `data-category` / `data-filter` attributes to filter cards instantly without page reloads and highlight the active button.
 
+## Table Booking Form & Validation (Day 7)
+- **Form (`#booking-form`)**: Collects Full Name, Phone Number (`tel`), Booking Date (`date`), Number of Guests (`1–12`), and an optional Special Note.
+- **Client-Side Validation (`js/main.js`)**: Validates all required fields on submit, prevents invalid submission, displays accessible `aria-describedby` / `aria-invalid` error messages, clears errors on input, and shows a confirmation summary with a reset option.
+
 ## Semantic HTML Choices
 - `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
 - `<main>`: Wraps the core page content so screen readers can jump directly past the header.
