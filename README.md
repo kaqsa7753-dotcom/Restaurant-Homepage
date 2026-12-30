@@ -35,6 +35,11 @@ Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` contro
 - **Form (`#booking-form`)**: Collects Full Name, Phone Number (`tel`), Booking Date (`date`), Number of Guests (`1–12`), and an optional Special Note.
 - **Client-Side Validation (`js/main.js`)**: Validates all required fields on submit, prevents invalid submission, displays accessible `aria-describedby` / `aria-invalid` error messages, clears errors on input, and shows a confirmation summary with a reset option.
 
+## Accessibility & Performance (Day 8)
+- **Keyboard Navigation**: Includes a skip-to-main-content link, visible `:focus-visible` outlines, and `aria-pressed` states on menu filter buttons.
+- **WCAG AA Contrast**: All text/background pairs (including hover states, form errors, and buttons) meet or exceed 4.5:1 contrast.
+- **Performance**: Uses a native system font stack, `defer` script loading, and `prefers-reduced-motion` support.
+
 ## Semantic HTML Choices
 - `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
 - `<main>`: Wraps the core page content so screen readers can jump directly past the header.

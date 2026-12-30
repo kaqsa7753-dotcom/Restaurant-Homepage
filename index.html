@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Saffron &amp; Olive in Karachi serves wood-fired Mediterranean dishes, fresh mezze, and saffron paella. Explore our menu highlights and book your table online.">
     <title>Saffron &amp; Olive | Fresh Mediterranean Dining</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <header>
         <h1>Saffron &amp; Olive</h1>
@@ -21,12 +23,12 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
         <!-- 1. Hero Section -->
         <section id="hero">
             <h2>Authentic Mediterranean Flavors, Crafted Fresh Daily</h2>
             <p>Experience warm hospitality and wood-fired dishes made from locally sourced ingredients in the heart of the city.</p>
-            <button type="button">Reserve a Table</button>
+            <button type="button" id="hero-reserve-btn">Reserve a Table</button>
         </section>
 
         <!-- 2. About Us Section -->
@@ -39,10 +41,10 @@
         <section id="menu">
             <h2>Menu Highlights</h2>
             <div class="menu-filters" role="group" aria-label="Menu Categories">
-                <button type="button" class="filter-btn active" data-filter="all">All</button>
-                <button type="button" class="filter-btn" data-filter="starters">Starters</button>
-                <button type="button" class="filter-btn" data-filter="mains">Mains</button>
-                <button type="button" class="filter-btn" data-filter="desserts">Desserts</button>
+                <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-filter="starters" aria-pressed="false">Starters</button>
+                <button type="button" class="filter-btn" data-filter="mains" aria-pressed="false">Mains</button>
+                <button type="button" class="filter-btn" data-filter="desserts" aria-pressed="false">Desserts</button>
             </div>
             <div class="menu-grid">
                 <article class="menu-card" data-category="mains">

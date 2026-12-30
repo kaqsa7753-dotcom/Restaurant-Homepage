@@ -1,3 +1,14 @@
+// Hero Reserve CTA: scroll smoothly to booking form and focus first input
+const heroReserveBtn = document.getElementById('hero-reserve-btn');
+if (heroReserveBtn) {
+    heroReserveBtn.addEventListener('click', () => {
+        const bookingSection = document.getElementById('booking');
+        const guestNameInput = document.getElementById('guest-name');
+        if (bookingSection) bookingSection.scrollIntoView();
+        if (guestNameInput) guestNameInput.focus({ preventScroll: true });
+    });
+}
+
 // Interactive Menu Category Filter
 const filterButtons = document.querySelectorAll('.filter-btn');
 const menuCards = document.querySelectorAll('.menu-card');
@@ -6,9 +17,13 @@ filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
         const selectedFilter = button.dataset.filter;
 
-        // Update active button state
-        filterButtons.forEach((btn) => btn.classList.remove('active'));
+        // Update active button state and aria-pressed
+        filterButtons.forEach((btn) => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+        });
         button.classList.add('active');
+        button.setAttribute('aria-pressed', 'true');
 
         // Show or hide menu cards based on category
         menuCards.forEach((card) => {
