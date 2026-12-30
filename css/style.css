@@ -12,6 +12,8 @@
     --color-neutral: #F7F5F0;
     --color-neutral-muted: rgba(247, 245, 240, 0.82);
     --color-neutral-subtle: rgba(247, 245, 240, 0.14);
+    --color-surface: #ffffff;
+    --color-error: #b42318;
 
     /* Typography (Single System Font Stack) */
     --font-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -334,7 +336,8 @@ section h3 {
     transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
 }
 
-.filter-btn:hover {
+.filter-btn:hover,
+.btn-secondary:hover {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-neutral);
@@ -346,7 +349,7 @@ section h3 {
     color: var(--color-primary);
 }
 
-.menu-card.is-hidden {
+.is-hidden {
     display: none;
 }
 
@@ -426,7 +429,7 @@ section h3 {
     font-family: var(--font-base);
     font-size: var(--fs-body);
     color: var(--color-primary);
-    background-color: #ffffff;
+    background-color: var(--color-surface);
     border: 1px solid var(--color-primary);
     border-radius: var(--radius-sm);
     padding: 0.65rem 0.75rem;
@@ -440,13 +443,13 @@ section h3 {
 }
 
 .form-group input[aria-invalid="true"] {
-    border-color: #b42318;
+    border-color: var(--color-error);
     border-width: 2px;
 }
 
 .field-error {
     font-size: 0.875rem;
-    color: #b42318;
+    color: var(--color-error);
     min-height: 1.2em;
 }
 
@@ -491,12 +494,7 @@ section h3 {
     padding: var(--space-lg);
     border: 2px solid var(--color-accent);
     border-radius: var(--radius-sm);
-    background-color: #ffffff;
-}
-
-.booking-success.is-hidden,
-.booking-form.is-hidden {
-    display: none;
+    background-color: var(--color-surface);
 }
 
 .booking-demo-note {

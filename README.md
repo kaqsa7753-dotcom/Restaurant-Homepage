@@ -40,6 +40,10 @@ Consistent spacing tokens (`--space-xs` through `--space-2xl`) in `:root` contro
 - **WCAG AA Contrast**: All text/background pairs (including hover states, form errors, and buttons) meet or exceed 4.5:1 contrast.
 - **Performance**: Uses a native system font stack, `defer` script loading, and `prefers-reduced-motion` support.
 
+## Code Review & Refactoring (Day 9)
+- Consolidated `:root` colour tokens (`--color-surface`, `--color-error`), `.is-hidden` utility, and shared button hover rules in `css/style.css`.
+- Refactored `js/main.js` with clearer variable names, `classList.toggle`, and a `fieldValidators` array while preserving all Day 1–8 features. See `docs/DAY9-REVIEW.md` for details.
+
 ## Semantic HTML Choices
 - `<header>` & `<nav>`: Groups the restaurant brand title and primary navigation links for clear landmark navigation.
 - `<main>`: Wraps the core page content so screen readers can jump directly past the header.

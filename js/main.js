@@ -17,22 +17,18 @@ filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
         const selectedFilter = button.dataset.filter;
 
-        // Update active button state and aria-pressed
-        filterButtons.forEach((btn) => {
-            btn.classList.remove('active');
-            btn.setAttribute('aria-pressed', 'false');
+        // Update active button state and aria-pressed for screen readers
+        filterButtons.forEach((filterButton) => {
+            filterButton.classList.remove('active');
+            filterButton.setAttribute('aria-pressed', 'false');
         });
         button.classList.add('active');
         button.setAttribute('aria-pressed', 'true');
 
-        // Show or hide menu cards based on category
+        // Toggle .is-hidden class instead of inline styles to keep CSS in control
         menuCards.forEach((card) => {
-            const cardCategory = card.dataset.category;
-            if (selectedFilter === 'all' || cardCategory === selectedFilter) {
-                card.classList.remove('is-hidden');
-            } else {
-                card.classList.add('is-hidden');
-            }
+            const matchesCategory = selectedFilter === 'all' || card.dataset.category === selectedFilter;
+            card.classList.toggle('is-hidden', !matchesCategory);
         });
     });
 });
@@ -71,8 +67,8 @@ if (bookingForm) {
     };
 
     const validateName = () => {
-        const val = nameInput.value.trim();
-        if (!val) {
+        const trimmedName = nameInput.value.trim();
+        if (!trimmedName) {
             setError(nameInput, 'Please enter your full name.');
             return false;
         }
@@ -81,10 +77,10 @@ if (bookingForm) {
     };
 
     const validatePhone = () => {
-        const val = phoneInput.value.trim();
-        const digitsOnly = val.replace(/\D/g, '');
-        const validChars = /^[+\d\s()-]+$/.test(val);
-        if (!val || !validChars || digitsOnly.length < 7 || digitsOnly.length > 15) {
+        const trimmedPhone = phoneInput.value.trim();
+        const digitsOnly = trimmedPhone.replace(/\D/g, '');
+        const hasValidChars = /^[+\d\s()-]+$/.test(trimmedPhone);
+        if (!trimmedPhone || !hasValidChars || digitsOnly.length < 7 || digitsOnly.length > 15) {
             setError(phoneInput, 'Please enter a valid phone number (7–15 digits).');
             return false;
         }
@@ -93,12 +89,13 @@ if (bookingForm) {
     };
 
     const validateDate = () => {
-        const val = dateInput.value;
-        if (!val) {
+        const selectedDate = dateInput.value;
+        if (!selectedDate) {
             setError(dateInput, 'Please select a booking date.');
             return false;
         }
-        if (val < getTodayString()) {
+        // ISO YYYY-MM-DD strings compare lexicographically in chronological order
+        if (selectedDate < getTodayString()) {
             setError(dateInput, 'Booking date cannot be in the past.');
             return false;
         }
@@ -107,9 +104,9 @@ if (bookingForm) {
     };
 
     const validateGuests = () => {
-        const raw = guestsInput.value.trim();
-        const count = Number(raw);
-        if (!raw || !Number.isInteger(count) || count < 1 || count > 12) {
+        const rawGuests = guestsInput.value.trim();
+        const guestCount = Number(rawGuests);
+        if (!rawGuests || !Number.isInteger(guestCount) || guestCount < 1 || guestCount > 12) {
             setError(guestsInput, 'Please enter between 1 and 12 guests.');
             return false;
         }
@@ -117,21 +114,23 @@ if (bookingForm) {
         return true;
     };
 
-    // Clear errors live as the user corrects fields
-    nameInput.addEventListener('input', validateName);
-    phoneInput.addEventListener('input', validatePhone);
-    dateInput.addEventListener('change', validateDate);
-    guestsInput.addEventListener('input', validateGuests);
+    // Pair each required input with its validator to avoid repetitive listener/submit code
+    const fieldValidators = [
+        { input: nameInput, eventName: 'input', validate: validateName },
+        { input: phoneInput, eventName: 'input', validate: validatePhone },
+        { input: dateInput, eventName: 'change', validate: validateDate },
+        { input: guestsInput, eventName: 'input', validate: validateGuests }
+    ];
+
+    fieldValidators.forEach(({ input, eventName, validate }) => {
+        input.addEventListener(eventName, validate);
+    });
 
     bookingForm.addEventListener('submit', (event) => {
         event.preventDefault();
 
-        const isNameValid = validateName();
-        const isPhoneValid = validatePhone();
-        const isDateValid = validateDate();
-        const isGuestsValid = validateGuests();
-
-        if (!isNameValid || !isPhoneValid || !isDateValid || !isGuestsValid) {
+        const allValid = fieldValidators.every(({ validate }) => validate());
+        if (!allValid) {
             return;
         }
 
